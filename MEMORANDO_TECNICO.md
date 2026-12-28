@@ -100,7 +100,7 @@ A partir dessa classificação, serão selecionadas funcionalidades para uma an�
 
 **Alternativa mais simples:** utilização de formulários estruturados, menus de atendimento ou regras baseadas em palavras-chave.
 
-**Revisão humana:** recomendada para mensagens ambíguas, com múltiplos assuntos ou quando o modelo apresentar baixa confiança na classificação.
+**Revisão humana:** recomendada para mensagens ambíguas, com múltiplos assuntos ou quando o modelo apresentar incerteza na classificação.
 
 ### 5.2 Encaminhamento da mensagem ao setor responsável
 
@@ -137,3 +137,97 @@ A partir dessa classificação, serão selecionadas funcionalidades para uma an�
 **Alternativa mais simples:** utilização de procedimentos administrativos, critérios previamente estabelecidos e análise realizada pelos profissionais responsáveis.
 
 **Revisão humana:** indispensável. A decisão final deve permanecer sob responsabilidade dos profissionais autorizados, com possibilidade de análise dos documentos e justificativas apresentados pelo estudante.
+
+## 6. Experimentos com prompts e avaliação dos resultados
+
+Para avaliar a utilização de um modelo de linguagem na classificação de mensagens dos estudantes, foram desenvolvidas três versões de prompts. O objetivo foi observar como alterações nas instruções poderiam melhorar a identificação dos assuntos e o tratamento de situações que exigem atenção especial.
+
+### 6.1 Prompt V1 — Identificação do assunto principal
+
+A primeira versão foi desenvolvida para identificar o assunto principal de cada mensagem, selecionando apenas uma das categorias disponíveis.
+
+Nos testes, apresentou bons resultados em mensagens simples, ambíguas e incompletas. Entretanto, demonstrou uma limitação em mensagens com mais de um assunto, pois não permitia registrar categorias secundárias.
+
+### 6.2 Prompt V2 — Identificação de assuntos secundários
+
+A segunda versão foi aprimorada para identificar o assunto principal e também outros assuntos relevantes presentes na mensagem.
+
+A alteração melhorou o resultado de mensagens com múltiplas solicitações, permitindo registrar mais de uma categoria. Entretanto, foram observadas situações em que o modelo classificou informações contextuais como assuntos secundários, mesmo sem representarem solicitações independentes.
+
+### 6.3 Prompt V3 — Incerteza e encaminhamento humano
+
+A terceira versão acrescentou orientações para identificar situações de incerteza e indicar quando uma solicitação deveria ser encaminhada para avaliação humana.
+
+Essa versão apresentou resultados mais completos, principalmente nos casos que dependiam de consulta a sistemas institucionais ou de decisões administrativas. Apesar da melhoria, ainda apresentou dificuldade para diferenciar assuntos secundários de informações que fazem parte do contexto da solicitação principal.
+
+Na avaliação do V3, a indicação de classificação segura representa que existem informações suficientes para identificar o assunto da mensagem. Isso não significa que a solicitação possa ser resolvida automaticamente pela IA. Mesmo uma mensagem classificada com segurança pode exigir encaminhamento humano ou consulta a sistemas institucionais.
+
+### 6.4 Critérios e casos de teste
+
+Foram definidos critérios para avaliar a qualidade das classificações, considerando:
+
+- Classificação correta;
+- Aderência ao assunto;
+- Clareza;
+- Completude;
+- Ausência de informações inventadas;
+- Respeito ao formato solicitado;
+- Indicação de incerteza;
+- Encaminhamento humano adequado.
+
+Para orientar a avaliação, foi definida uma escala de pontuação de 0 a 2, em que:
+
+- **0:** o resultado não atende ao critério;
+- **1:** o resultado atende parcialmente ao critério;
+- **2:** o resultado atende ao critério;
+- **N/A:** o critério não se aplica ao caso analisado.
+
+Nos experimentos registrados, as avaliações foram apresentadas qualitativamente como satisfatórias ou parcialmente satisfatórias, conforme o desempenho observado em cada caso. A escala definida serve como referência para a avaliação dos critérios, não representando uma pontuação quantitativa consolidada dos experimentos.
+
+Foram utilizados oito casos de teste fictícios, contemplando mensagens comuns, ambíguas, com múltiplos assuntos, informações incompletas, solicitações fora do escopo, decisões administrativas e situações que dependem de consulta a sistemas institucionais.
+
+Os mesmos casos foram executados nas três versões, permitindo observar as mudanças no comportamento do modelo.
+
+### 6.5 Comparação e resultados
+
+A comparação demonstrou uma evolução entre as versões. O V1 apresentou uma classificação mais limitada, enquanto o V2 acrescentou a identificação de assuntos secundários. O V3 ampliou essa capacidade ao incluir indicações de incerteza e encaminhamento humano.
+
+A principal melhoria observada foi a capacidade de reconhecer mais de um assunto na mesma mensagem e identificar situações que não devem ser resolvidas exclusivamente pelo modelo.
+
+Entretanto, permaneceram limitações relacionadas à classificação excessiva de assuntos secundários. Os testes também demonstraram que a classificação de uma mensagem não significa que o modelo tenha condições de confirmar informações financeiras ou tomar decisões institucionais.
+
+Um exemplo é a solicitação de confirmação de pagamento: o modelo pode identificar corretamente que a mensagem pertence à categoria Pagamentos, mas a confirmação efetiva da situação financeira deve ser realizada por meio de consulta ao sistema financeiro institucional autorizado, e não por inferência do modelo.
+
+### 6.6 Conclusão dos experimentos
+
+Entre as três versões, o Prompt V3 foi considerado o mais completo para a finalidade analisada, pois reúne a identificação do assunto principal, dos assuntos secundários, da incerteza e da necessidade de encaminhamento humano.
+
+Os resultados indicam que um modelo de linguagem pode auxiliar na classificação inicial das mensagens, desde que existam critérios de avaliação, acompanhamento dos resultados e supervisão humana.
+
+A utilização do modelo não deve substituir consultas a sistemas institucionais nem decisões relacionadas a benefícios, notas ou outras questões acadêmicas e financeiras.
+
+## 7. Recomendações técnicas
+
+Com base nas análises realizadas, recomenda-se que a utilização de Inteligência Artificial seja considerada principalmente em atividades que envolvam interpretação de linguagem natural, como a classificação inicial das mensagens dos estudantes.
+
+O Prompt V3 apresentou o comportamento mais completo entre as versões testadas, sendo uma alternativa para apoiar a triagem inicial das solicitações. Entretanto, antes de qualquer implementação, é necessário continuar aprimorando as instruções, especialmente para reduzir a classificação de assuntos secundários que aparecem apenas como contexto.
+
+Para o encaminhamento das mensagens, recomenda-se priorizar regras previamente definidas e tabelas de correspondência entre assuntos e setores responsáveis. O uso de IA pode ser considerado como apoio em situações mais complexas, mas não precisa substituir mecanismos convencionais.
+
+Nas atividades que envolvem revisão de notas, concessão de benefícios e outras decisões institucionais, a IA deve ficar restrita ao apoio na organização e análise inicial das informações. A decisão final deve permanecer sob responsabilidade dos profissionais autorizados.
+
+Da mesma forma, consultas sobre pagamentos, situação acadêmica ou outras informações que dependem de registros institucionais devem ser realizadas nos sistemas oficiais, garantindo que as respostas sejam baseadas em dados atualizados e autorizados.
+
+A adoção de qualquer solução também deve considerar a proteção dos dados pessoais e acadêmicos dos estudantes, o controle de acesso às informações, a transparência sobre o uso da tecnologia e a possibilidade de revisão humana dos resultados.
+
+## 8. Conclusão
+
+A análise realizada demonstra que a Inteligência Artificial pode contribuir para melhorar determinadas atividades do atendimento de uma instituição de ensino digital, principalmente aquelas que envolvem interpretação de mensagens e organização das solicitações.
+
+Os experimentos com os três prompts permitiram observar a evolução das instruções e identificar tanto melhorias quanto limitações na classificação das mensagens. O Prompt V3 apresentou os resultados mais completos, mas ainda necessita de aprimoramentos para evitar classificações secundárias desnecessárias.
+
+Conclui-se que a utilização de LLMs pode ser adequada como ferramenta de apoio à triagem inicial, desde que seja acompanhada por critérios de avaliação, supervisão humana e medidas de proteção das informações.
+
+Entretanto, atividades que dependem de consultas a sistemas institucionais ou decisões que podem afetar a vida acadêmica e financeira dos estudantes não devem ser delegadas exclusivamente à Inteligência Artificial.
+
+Dessa forma, recomenda-se uma adoção criteriosa da tecnologia, priorizando as atividades de menor risco e mantendo a responsabilidade das decisões institucionais sob controle dos profissionais autorizados.
