@@ -231,3 +231,38 @@ Conclui-se que a utilização de LLMs pode ser adequada como ferramenta de apoio
 Entretanto, atividades que dependem de consultas a sistemas institucionais ou decisões que podem afetar a vida acadêmica e financeira dos estudantes não devem ser delegadas exclusivamente à Inteligência Artificial.
 
 Dessa forma, recomenda-se uma adoção criteriosa da tecnologia, priorizando as atividades de menor risco e mantendo a responsabilidade das decisões institucionais sob controle dos profissionais autorizados.
+
+
+## 9. Riscos, Governança e Proteção de Dados
+
+A utilização de Inteligência Artificial na classificação de mensagens apresenta riscos relacionados à privacidade, segurança, confiabilidade e interpretação incorreta das solicitações dos estudantes.
+
+Entre os principais riscos identificados estão a exposição de dados pessoais, classificações equivocadas, geração de informações inventadas e utilização inadequada da IA em decisões institucionais.
+
+Considerando a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), a instituição deverá observar princípios como finalidade, adequação, necessidade, transparência, segurança, prevenção e responsabilização no tratamento dos dados pessoais.
+
+Como medidas de mitigação, recomenda-se limitar a utilização de dados às informações necessárias, proteger as informações armazenadas, controlar os acessos, avaliar os resultados produzidos pelo modelo e manter supervisão humana.
+
+Também é necessário verificar as condições de tratamento e armazenamento de dados oferecidas pelos fornecedores das ferramentas de Inteligência Artificial, além de definir as responsabilidades dos envolvidos.
+
+A IA deverá atuar como ferramenta de apoio, sem assumir decisões relacionadas à concessão de benefícios, confirmação de pagamentos, revisão de notas ou outras solicitações que dependam de análise institucional.
+
+A análise detalhada dos riscos e das medidas de mitigação está documentada em `analises/riscos_e_governanca.md`.
+
+## 10. Recomendação Técnica Final
+
+Com base nos experimentos realizados, na análise das funcionalidades e nos riscos identificados, recomenda-se a utilização da Inteligência Artificial como ferramenta de apoio à classificação de mensagens dos estudantes.
+
+O uso de IA é considerado adequado para interpretar textos e identificar assuntos principais e secundários, desde que existam critérios de avaliação, monitoramento dos resultados e possibilidade de revisão humana.
+
+Para atividades como confirmação de pagamentos, recomenda-se a utilização de sistemas convencionais que consultem as bases oficiais da instituição. Já as decisões sobre concessão de benefícios e revisão de notas devem permanecer sob responsabilidade dos profissionais autorizados.
+
+Também se recomenda a realização de um projeto-piloto controlado, inicialmente utilizando dados fictícios, para avaliar a qualidade das classificações, identificar erros e verificar os riscos antes de qualquer utilização ampliada com informações reais.
+
+Antes de utilizar dados pessoais de estudantes, deverão ser avaliados os requisitos da LGPD, a hipótese legal aplicável e as condições de segurança e proteção das informações.
+
+A ampliação do uso da ferramenta somente deverá ocorrer após a análise dos resultados do piloto e a verificação das condições técnicas, operacionais e legais necessárias.
+
+Dessa forma, a adoção da Inteligência Artificial deverá ocorrer gradualmente, mantendo a tecnologia como ferramenta de apoio e preservando a participação humana nas decisões que exigem análise e autorização institucional.
+
+A recomendação detalhada está documentada em `analises/recomendacao_final.md`.
