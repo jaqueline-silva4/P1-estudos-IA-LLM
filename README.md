@@ -97,7 +97,7 @@ O documento **[MEMORANDO TÉCNICO](MEMORANDO_TECNICO.md)** reúne a análise do 
 
 ## 9. Vídeo de apresentação
 
-[Adicionar link do vídeo]
+Link do Vídeo: https://youtu.be/rcnnynFBwQ0
 
 ## 10. Autoria
 
